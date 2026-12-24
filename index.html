@@ -502,6 +502,50 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important}
   }
+
+  /* ---------- CSV import demo ---------- */
+  .csv-hint{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:12.5px;color:var(--text-2);line-height:1.5;flex-wrap:wrap;box-shadow:var(--shadow-card)}
+  .csv-hint .ic{flex:none;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center}
+  .csv-hint b{color:var(--text);font-weight:650}
+  .csv-hint .linkbtn{margin-left:auto;flex:none;color:var(--accent-ink);font-weight:650;text-decoration:none;border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:12px;background:var(--surface)}
+  .csv-hint .linkbtn:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(8,10,16,.46);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
+  .modal-backdrop.open{opacity:1;pointer-events:auto}
+  .modal{position:fixed;z-index:71;left:50%;top:50%;transform:translate(-50%,-48%) scale(.98);width:min(640px,calc(100vw - 28px));max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;overflow:hidden;visibility:hidden}
+  .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);visibility:visible}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:18px 20px 0}
+  .modal-kicker{font-size:11px;font-weight:700;color:var(--accent-ink);letter-spacing:.04em}
+  .modal-title{font-size:18px;font-weight:700;letter-spacing:-0.02em;margin:3px 0 0}
+  .icon-x{appearance:none;border:0;background:none;color:var(--muted);font-size:22px;line-height:1;padding:2px 8px 6px;cursor:pointer;border-radius:8px}
+  .icon-x:hover{color:var(--text);background:var(--surface-2)}
+  .modal-body{padding:12px 20px 14px;overflow-y:auto;overscroll-behavior:contain}
+  .modal-desc{font-size:12.5px;color:var(--text-2);line-height:1.6;margin:0 0 10px;word-break:keep-all}
+  .csv-cols{font-size:11.5px;color:var(--muted);line-height:1.65;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:12px;word-break:keep-all}
+  .csv-cols b{color:var(--text-2);font-weight:650}
+  .csv-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  .csv-row label.btn{margin:0}
+  .csv-file-name{font-size:11.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:230px}
+  .csv-row .spacer{flex:1}
+  .csv-text{width:100%;box-sizing:border-box;min-height:150px;resize:vertical;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);padding:10px 12px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none;display:block}
+  .csv-text:focus{border-color:var(--accent);box-shadow:var(--ring)}
+  .csv-text::placeholder{color:var(--faint)}
+  .csv-msg{font-size:12px;line-height:1.55;margin-top:8px;color:var(--text-2);word-break:keep-all;white-space:pre-line}
+  .csv-msg:empty{display:none}
+  .csv-msg.err{color:var(--red);background:var(--red-bg);border-radius:8px;padding:7px 10px}
+  .csv-msg.ok{color:var(--green);background:var(--green-bg);border-radius:8px;padding:7px 10px}
+  .modal-foot{display:flex;align-items:center;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--border);flex-wrap:wrap}
+  .modal-foot .spacer{flex:1}
+  @media (max-width:760px){
+    .page-head{flex-wrap:wrap;align-items:flex-start}
+    .page-actions{width:100%;flex-wrap:wrap}
+    .csv-hint{padding:9px 12px;font-size:12px;gap:8px}
+    .csv-hint .linkbtn{margin-left:0}
+    .modal{width:calc(100vw - 20px);max-height:calc(100vh - 24px)}
+    .modal-head{padding:16px 16px 0}
+    .modal-body{padding:10px 16px 12px}
+    .modal-foot{padding:10px 16px 14px}
+    .csv-file-name{max-width:150px}
+  }
 </style>
 </head>
 <body>
@@ -514,8 +558,8 @@
       </span>
       <span class="brand-name">로켓 오피스</span>
       <span class="brand-slash" aria-hidden="true">/</span>
-      <span class="brand-biz">스튜디오 샘플</span>
-      <span class="demo-pill" title="이 화면의 상호·거래·금액은 모두 가상의 데모 데이터입니다."><i></i>데모 데이터 · 샘플</span>
+      <span class="brand-biz" id="brandBiz">스튜디오 샘플</span>
+      <span class="demo-pill" id="dataPill" title="이 화면의 상호·거래·금액은 모두 가상의 데모 데이터입니다."><i></i><span id="dataPillText">데모 데이터 · 샘플</span></span>
     </div>
     <div class="topbar-controls">
       <div class="seg" id="periodSeg" role="group" aria-label="기간 필터">
@@ -546,11 +590,21 @@
       <p class="page-sub" id="rangeText">불러오는 중…</p>
     </div>
     <div class="page-actions">
+      <button type="button" class="btn primary" id="csvOpen" title="엑셀·CSV 데이터를 붙여넣거나 올려서 대시보드를 바로 바꿔보세요">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>
+        내 CSV 데이터 바로 적용
+      </button>
       <button type="button" class="btn" id="exportTop" title="현재 기간·담당 필터 기준으로 CSV 내보내기">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
         CSV 내보내기
       </button>
     </div>
+  </div>
+
+  <div class="csv-hint" id="csvHint">
+    <span class="ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></span>
+    <span>엑셀에서 표를 복사해 붙여넣거나 <b>CSV 파일만 올리면</b> KPI·차트·목록이 그 자리에서 바로 바뀝니다. 브라우저 안에서만 처리됩니다.</span>
+    <button type="button" class="linkbtn" id="csvHintBtn">내 CSV 데이터 바로 적용하기 →</button>
   </div>
 
   <section class="kpis" id="kpis" aria-label="핵심 지표"></section>
@@ -642,6 +696,34 @@
 
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true"></aside>
+<div class="modal-backdrop" id="csvBackdrop"></div>
+<section class="modal" id="csvModal" role="dialog" aria-modal="true" aria-labelledby="csvTitle" aria-hidden="true">
+  <div class="modal-head">
+    <div>
+      <div class="modal-kicker">CSV 체험</div>
+      <h2 class="modal-title" id="csvTitle">내 CSV 데이터 바로 적용하기</h2>
+    </div>
+    <button type="button" class="icon-x" id="csvClose" aria-label="닫기">×</button>
+  </div>
+  <div class="modal-body">
+    <p class="modal-desc">엑셀에서 표를 복사해 붙여넣거나 CSV 파일을 올리면 KPI·차트·목록이 바로 바뀝니다. 데이터는 이 브라우저 안에서만 처리되고 어디에도 전송되지 않습니다.</p>
+    <div class="csv-cols">필요한 열: <b>일자</b>(2026-12-02), <b>항목</b>, <b>구분</b>(매출·지출·일정), <b>금액</b> · 선택: 거래처, 카테고리, 담당(영업·운영·공동), 상태(문의·진행·완료·보류)</div>
+    <div class="csv-row">
+      <label class="btn sm" for="csvFile">CSV 파일 선택</label>
+      <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>
+      <span class="csv-file-name" id="csvFileName">선택된 파일 없음</span>
+      <span class="spacer"></span>
+      <button type="button" class="btn sm" id="csvSampleBtn">샘플 CSV 내려받기</button>
+    </div>
+    <textarea id="csvText" class="csv-text" rows="7" spellcheck="false" aria-label="CSV 붙여넣기" placeholder="일자,구분,항목,거래처,카테고리,담당,상태,금액&#10;2026-12-02,매출,로고 디자인,미리 카페,브랜딩,영업,완료,1200000&#10;2026-12-05,지출,외주비,거래처,외주비,운영,완료,300000"></textarea>
+    <div class="csv-msg" id="csvMsg" role="alert" aria-live="polite"></div>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn" id="csvRestore">기본 예시로 복원</button>
+    <span class="spacer"></span>
+    <button type="button" class="btn primary" id="csvApply">적용하기</button>
+  </div>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -659,15 +741,34 @@ const STATUSES = ['문의','진행','완료','보류'];
 const ST_CLS = {'문의':'inq','진행':'prog','완료':'done','보류':'hold'};
 const OWNERS = ['영업','운영','공동'];
 const CATS = ['브랜딩','콘텐츠','촬영','유지보수'];
-const TODAY = '2026-12-23';
+const BASE_TODAY = '2026-12-23';
+let TODAY = BASE_TODAY;
 const WD = ['일','월','화','수','목','금','토'];
-const PERIODS = {
-  month:  {label:'이번 달', start:'2026-12-01', end:'2026-12-23', targetKey:'month',   slug:'2026-12'},
-  last:   {label:'지난달',  start:'2026-11-01', end:'2026-11-30', targetKey:'last',    slug:'2026-11'},
-  quarter:{label:'분기',    start:'2026-10-01', end:'2026-12-23', targetKey:'quarter', slug:'2026-Q4'}
-};
-const CAL_MONTHS = ['2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
+let PERIODS = {};
+let CAL_MONTHS = [];
+function monthAdd(ym, n){ const p = ym.split('-').map(Number); const d = new Date(p[0], p[1] - 1 + n, 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); }
+function lastDayOfMonth(ym){ const p = ym.split('-').map(Number); const d = new Date(p[0], p[1], 0); return ym + '-' + pad2(d.getDate()); }
+function rebuildAxis(maxISO){
+  const iso = maxISO || BASE_TODAY;
+  TODAY = iso;
+  const ym = iso.slice(0, 7);
+  const prev = monthAdd(ym, -1);
+  const q = Math.ceil(Number(ym.slice(5, 7)) / 3);
+  const qStartMonth = (q - 1) * 3 + 1;
+  PERIODS = {
+    month:  {label:'이번 달', start: ym + '-01', end: iso, targetKey:'month',   slug: ym},
+    last:   {label:'지난달',  start: prev + '-01', end: lastDayOfMonth(prev), targetKey:'last', slug: prev},
+    quarter:{label:'분기',    start: ym.slice(0, 4) + '-' + pad2(qStartMonth) + '-01', end: iso, targetKey:'quarter', slug: ym.slice(0, 4) + '-Q' + q}
+  };
+  const ms = [];
+  let m = ym;
+  for (let i = 0; i < 6; i++) { ms.unshift(m); m = monthAdd(m, -1); }
+  CAL_MONTHS = ms;
+}
+rebuildAxis(BASE_TODAY);
 const LS_KEY = 'rocket-office-demo-v1';
+const LS_CSV_KEY = 'rocket-office-demo-v1-csv';
+const ITEMS_BASE = JSON.parse(JSON.stringify(ITEMS));
 
 /* ================= state ================= */
 let saved = {};
@@ -677,7 +778,7 @@ const state = {
   owner: 'all',
   tab: 'board',
   progressBy: 'category',
-  calMonth: '2026-12',
+  calMonth: TODAY.slice(0, 7),
   calSelected: TODAY,
   search: '',
   kind: 'all',
@@ -869,7 +970,7 @@ function renderKPIs(){
   const plain = function(iso){ const d = parseISO(iso); return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일'; };
   document.getElementById('rangeText').textContent =
     plain(p.start) + ' – ' + plain(p.end) +
-    ' · 스튜디오 샘플' + (state.owner === 'all' ? '' : ' · ' + state.owner + ' 담당');
+    ' · ' + dataName() + (state.owner === 'all' ? '' : ' · ' + state.owner + ' 담당');
   document.getElementById('chartSub').textContent = (state.period === 'quarter' ? '주별(7일) · ' : '일별 · ') + '보류 제외';
 }
 
@@ -1479,13 +1580,230 @@ function doExport(useTableFilters){
   showToast(list.length + '건을 CSV로 내보냈습니다');
 }
 
+
+/* ================= CSV 가져오기 (체험용, 100% 브라우저 로컬) ================= */
+let customData = false;
+function dataName(){ return customData ? '내 CSV 데이터' : '스튜디오 샘플'; }
+function updateDataLabels(){
+  const bb = document.getElementById('brandBiz'); if (bb) bb.textContent = dataName();
+  const pt = document.getElementById('dataPillText');
+  const pill = document.getElementById('dataPill');
+  if (pt) pt.textContent = customData ? '내 CSV 데이터 적용됨' : '데모 데이터 · 샘플';
+  if (pill) pill.title = customData ? '내가 올린 CSV 데이터로 표시 중입니다. 브라우저(localStorage)에만 저장됩니다.' : '이 화면의 상호·거래·금액은 모두 가상의 데모 데이터입니다.';
+}
+function applyDataset(items, isCustom){
+  ITEMS.length = 0;
+  items.forEach(function(it){ ITEMS.push(it); });
+  Object.keys(BY_ID).forEach(function(k){ delete BY_ID[k]; });
+  ITEMS.forEach(function(it){ BY_ID[it.id] = it; });
+  customData = !!isCustom;
+  let max = null;
+  ITEMS.forEach(function(i){ if (!max || i.date > max) max = i.date; });
+  rebuildAxis(isCustom && max ? max : BASE_TODAY);
+  state.period = 'month'; state.owner = 'all';
+  state.search = ''; state.kind = 'all'; state.mobileStatus = '문의';
+  state.calMonth = TODAY.slice(0, 7); state.calSelected = TODAY;
+  const si = document.getElementById('tableSearch'); if (si) si.value = '';
+  updateDataLabels();
+}
+const HEAD_ALIAS = {
+  id: ['거래id','id','번호','no'],
+  date: ['일자','날짜','date'],
+  kind: ['구분','종류','kind','type'],
+  title: ['항목','제목','내용','title','item'],
+  client: ['거래처','고객','고객사','client'],
+  category: ['카테고리','분류','category'],
+  owner: ['담당','담당자','owner'],
+  status: ['상태','status'],
+  amount: ['금액','금액원','amount']
+};
+function normHead(s){ return String(s == null ? '' : s).replace(/^\uFEFF/, '').trim().toLowerCase().replace(/\s+/g, '').replace(/\(.*?\)/g, ''); }
+function detectDelimiter(text){
+  let line = text.split(/\r?\n/)[0] || '';
+  let t = (line.match(/\t/g) || []).length, c = (line.match(/,/g) || []).length, sc = (line.match(/;/g) || []).length;
+  if (t > c && t >= sc) return '\t';
+  if (sc > c && sc > t) return ';';
+  return ',';
+}
+function parseCsvRows(text, delim){
+  const rows = []; let row = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) {
+      if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; } else field += ch;
+    } else if (ch === '"') { inQ = true; }
+    else if (ch === delim) { row.push(field); field = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(field); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(c){ return String(c).trim() !== ''; }); });
+}
+function normDateISO(v){
+  let s = String(v == null ? '' : v).trim();
+  if (!s) return null;
+  s = s.replace(/[.\/]/g, '-').replace(/\s+/g, '');
+  let y, mo, d, m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (m) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{4})(\d{2})(\d{2})$/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})-(\d{1,2})$/))) { y = Number(TODAY.slice(0, 4)); mo = +m[1]; d = +m[2]; }
+  else return null;
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const dt = new Date(y, mo - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+  return y + '-' + pad2(mo) + '-' + pad2(d);
+}
+function normAmount(v){
+  let s = String(v == null ? '' : v).trim();
+  if (!s) return 0;
+  let neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  s = s.replace(/[₩원,\s]/g, '');
+  if (s.charAt(0) === '-') { neg = !neg; s = s.slice(1); }
+  if (s === '' || !/^\d+(\.\d+)?$/.test(s)) return NaN;
+  const n = Number(s);
+  return neg ? -n : n;
+}
+function csvToItems(text){
+  const errors = [];
+  const clean = String(text || '').replace(/^\uFEFF/, '').trim();
+  if (!clean) return { items: [], errors: ['내용이 비어 있습니다. CSV를 붙여넣거나 파일을 선택해 주세요.'] };
+  const delim = detectDelimiter(clean);
+  const rows = parseCsvRows(clean, delim);
+  if (!rows.length) return { items: [], errors: ['읽을 수 있는 줄이 없습니다.'] };
+  if (rows.length > 5001) return { items: [], errors: ['한 번에 5,000건까지 적용할 수 있습니다.'] };
+  const head = rows[0].map(normHead);
+  const col = {};
+  Object.keys(HEAD_ALIAS).forEach(function(f){
+    for (let i = 0; i < head.length; i++) { if (HEAD_ALIAS[f].indexOf(head[i]) !== -1) { col[f] = i; break; } }
+  });
+  if (col.date == null || col.amount == null || (col.title == null && col.kind == null)) {
+    return { items: [], errors: ['첫 줄에 열 이름이 필요합니다. 예) 일자, 구분, 항목, 거래처, 카테고리, 담당, 상태, 금액\n‘샘플 CSV 내려받기’로 형식을 확인해 보세요.'] };
+  }
+  const out = []; const usedIds = {};
+  for (let r = 1; r < rows.length; r++) {
+    const row = rows[r]; const lineNo = r + 1;
+    const cell = function(f){ const i = col[f]; return i == null ? '' : String(row[i] == null ? '' : row[i]).trim(); };
+    const date = normDateISO(cell('date'));
+    if (!date) { if (errors.length < 4) errors.push(lineNo + '행: 일자 형식이 올바르지 않습니다 (' + (cell('date') || '비어 있음') + ')'); continue; }
+    const amtRaw = normAmount(cell('amount'));
+    if (isNaN(amtRaw)) { if (errors.length < 4) errors.push(lineNo + '행: 금액이 숫자가 아닙니다 (' + (cell('amount') || '비어 있음') + ')'); continue; }
+    let kind = cell('kind');
+    if (KINDS.indexOf(kind) === -1) {
+      if (kind) { if (errors.length < 4) errors.push(lineNo + '행: 구분은 매출·지출·일정 중 하나여야 합니다 (' + kind + ')'); continue; }
+      kind = amtRaw < 0 ? '지출' : (amtRaw > 0 ? '매출' : '일정');
+    }
+    const amount = Math.abs(amtRaw);
+    const title = cell('title') || (kind === '일정' ? '일정' : (kind === '지출' ? '지출' : '매출'));
+    const client = cell('client') || '내 데이터';
+    const category = cell('category') || (kind === '지출' ? '기타' : kind === '일정' ? '업무' : '기타');
+    const owner = OWNERS.indexOf(cell('owner')) !== -1 ? cell('owner') : '공동';
+    const status = STATUSES.indexOf(cell('status')) !== -1 ? cell('status') : '완료';
+    let id = cell('id') || ('CSV-' + (out.length + 1));
+    while (usedIds[id]) id = id + '-' + (out.length + 1);
+    usedIds[id] = true;
+    const it = { id: id, date: date, kind: kind, title: title, client: client, category: category, owner: owner, amount: amount, status: status };
+    const tm = cell('time').match(/^\d{1,2}:\d{2}$/);
+    if (tm) it.time = tm[0];
+    out.push(it);
+  }
+  return { items: out, errors: errors, total: rows.length - 1 };
+}
+const KINDS = ['매출', '지출', '일정'];
+document.getElementById('csvHintBtn').addEventListener('click', function(){ openCsv(); });
+document.getElementById('csvOpen').addEventListener('click', function(){ openCsv(); });
+function csvMsg(text, kind){
+  const el = document.getElementById('csvMsg');
+  el.textContent = text || '';
+  el.className = 'csv-msg' + (kind ? ' ' + kind : '');
+}
+function openCsv(){
+  const m = document.getElementById('csvModal');
+  m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+  document.getElementById('csvBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  csvMsg('');
+  setTimeout(function(){ const t = document.getElementById('csvText'); if (t) t.focus({ preventScroll: true }); }, 80);
+}
+function closeCsv(){
+  const m = document.getElementById('csvModal');
+  m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+  document.getElementById('csvBackdrop').classList.remove('open');
+  if (!state.sheetId) document.body.style.overflow = '';
+}
+document.getElementById('csvClose').addEventListener('click', closeCsv);
+document.getElementById('csvBackdrop').addEventListener('click', closeCsv);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.getElementById('csvModal').classList.contains('open')) closeCsv(); });
+
+document.getElementById('csvFile').addEventListener('change', function(e){
+  const f = e.target.files && e.target.files[0];
+  document.getElementById('csvFileName').textContent = f ? f.name : '선택된 파일 없음';
+  if (!f) return;
+  if (f.size > 2 * 1024 * 1024) { csvMsg('파일이 너무 큽니다(2MB 이하 CSV를 권장합니다).', 'err'); return; }
+  const rd = new FileReader();
+  rd.onload = function(){
+    document.getElementById('csvText').value = String(rd.result || '');
+    csvMsg('파일을 불러왔습니다. ‘적용하기’를 누르면 대시보드가 바로 바뀝니다.', 'ok');
+  };
+  rd.onerror = function(){ csvMsg('파일을 읽지 못했습니다. 다른 파일로 다시 시도해 주세요.', 'err'); };
+  rd.readAsText(f, 'utf-8');
+});
+
+document.getElementById('csvSampleBtn').addEventListener('click', function(){
+  const list = ITEMS.slice().sort(function(a,b){ return a.date.localeCompare(b.date) || a.id.localeCompare(b.id); });
+  const csv = buildCsv(list);
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'rocket-office-sample-data.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  csvMsg('샘플 CSV를 내려받았습니다. 엑셀에서 숫자를 바꾼 뒤 이 창에 다시 올리거나 붙여넣어 보세요.', 'ok');
+});
+
+document.getElementById('csvApply').addEventListener('click', function(){
+  let text = document.getElementById('csvText').value;
+  if (!text.trim()) {
+    const f = document.getElementById('csvFile').files && document.getElementById('csvFile').files[0];
+    if (f) { text = ''; document.getElementById('csvText').placeholder = '파일을 다시 선택해 주세요'; }
+  }
+  const res = csvToItems(text);
+  if (!res.items.length) {
+    csvMsg('적용하지 못했습니다.\n' + (res.errors[0] || 'CSV 형식을 확인해 주세요.'), 'err');
+    return;
+  }
+  applyDataset(res.items, true);
+  overrides = {}; notes = {};
+  try { localStorage.setItem(LS_CSV_KEY, JSON.stringify({ items: res.items })); localStorage.setItem(LS_KEY, JSON.stringify({ theme: state.theme, overrides: overrides, notes: notes })); } catch(e) {}
+  state.tab = 'board'; state.sheetId = null;
+  closeSheet();
+  renderAll();
+  closeCsv();
+  setTimeout(function(){ renderChart(); }, 60);
+  const skipped = res.errors.length ? (' · ' + res.errors.length + '건 건너뜀') : '';
+  showToast('내 CSV ' + res.items.length + '건을 적용했습니다' + skipped);
+});
+
+document.getElementById('csvRestore').addEventListener('click', function(){
+  applyDataset(ITEMS_BASE, false);
+  overrides = {}; notes = {};
+  try { localStorage.removeItem(LS_CSV_KEY); } catch(e) {}
+  persist();
+  state.tab = 'board'; state.sheetId = null;
+  closeSheet();
+  renderAll();
+  closeCsv();
+  setTimeout(function(){ renderChart(); }, 60);
+  showToast('기본 예시 데이터로 되돌렸습니다');
+});
+
 /* ================= events ================= */
 document.getElementById('periodSeg').addEventListener('click', function(e){
   const b = e.target.closest('button[data-period]'); if (!b) return;
   if (state.period === b.dataset.period) return;
   state.period = b.dataset.period;
-  state.calMonth = state.period === 'last' ? '2026-11' : '2026-12';
-  if (state.calSelected.indexOf(state.calMonth) !== 0) state.calSelected = (state.calMonth === '2026-12' ? TODAY : '2026-11-30');
+  state.calMonth = state.period === 'last' ? monthAdd(TODAY.slice(0, 7), -1) : TODAY.slice(0, 7);
+  if (state.calSelected.indexOf(state.calMonth) !== 0) state.calSelected = (state.calMonth === TODAY.slice(0, 7) ? TODAY : state.calMonth + '-15');
   renderAll();
 });
 document.getElementById('ownerSeg').addEventListener('click', function(e){
@@ -1602,13 +1920,13 @@ document.getElementById('calWrap').addEventListener('click', function(e){
     if (idx >= 0 && idx < CAL_MONTHS.length) {
       state.calMonth = CAL_MONTHS[idx];
       const selMonth = state.calSelected.slice(0, 7);
-      if (selMonth !== state.calMonth) state.calSelected = (state.calMonth === '2026-12' ? TODAY : state.calMonth + '-15');
+      if (selMonth !== state.calMonth) state.calSelected = (state.calMonth === TODAY.slice(0, 7) ? TODAY : state.calMonth + '-15');
       renderCalendar();
     }
     return;
   }
   if (e.target.closest('[data-cal-today]')) {
-    state.calMonth = '2026-12'; state.calSelected = TODAY;
+    state.calMonth = TODAY.slice(0, 7); state.calSelected = TODAY;
     renderCalendar(); return;
   }
   const cell = e.target.closest('.cal-cell[data-date]');
@@ -1628,13 +1946,14 @@ document.getElementById('exportTable').addEventListener('click', function(){ doE
 // reset demo state
 document.getElementById('resetBtn').addEventListener('click', function(){
   overrides = {}; notes = {};
-  try { localStorage.removeItem(LS_KEY); } catch(e) {}
+  try { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_CSV_KEY); } catch(e) {}
+  applyDataset(ITEMS_BASE, false);
   state.theme = 'light'; state.period = 'month'; state.owner = 'all'; state.tab = 'board';
-  state.progressBy = 'category'; state.calMonth = '2026-12'; state.calSelected = TODAY;
+  state.progressBy = 'category'; state.calMonth = TODAY.slice(0, 7); state.calSelected = TODAY;
   state.search = ''; state.kind = 'all'; state.mobileStatus = '문의';
   const si = document.getElementById('tableSearch'); if (si) si.value = '';
   renderAll();
-  showToast('데모 상태를 초기화했습니다');
+  showToast('기본 예시 데이터로 되돌렸습니다');
 });
 
 // sheet events
@@ -1692,10 +2011,18 @@ try {
   if (q.get('date')) state.calSelected = q.get('date');
   if (q.get('sheet') && BY_ID[q.get('sheet')]) state.sheetId = q.get('sheet');
 } catch(e) {}
+try {
+  const rawCsv = localStorage.getItem(LS_CSV_KEY);
+  if (rawCsv) {
+    const obj = JSON.parse(rawCsv);
+    if (obj && Array.isArray(obj.items) && obj.items.length) applyDataset(obj.items, true);
+  }
+} catch(e) {}
 applyTheme();
+updateDataLabels();
 renderAll();
 if (state.sheetId) { openSheet(state.sheetId); }
-window.__roDemo = { state: state, ITEMS: ITEMS, setStatus: setStatus, openSheet: openSheet, doExport: doExport, tableRows: tableRows }; // debugging hook (read-only helpers)
+window.__roDemo = { state: state, ITEMS: ITEMS, setStatus: setStatus, openSheet: openSheet, doExport: doExport, tableRows: tableRows, applyCsvText: csvToItems, applyDataset: applyDataset }; // debugging hook (read-only helpers)
 })();
 </script>
 </body>
