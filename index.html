@@ -1585,7 +1585,7 @@ function doExport(useTableFilters){
 let customData = false;
 function dataName(){ return customData ? '내 CSV 데이터' : '스튜디오 샘플'; }
 function updateDataLabels(){
-  const bb = document.getElementById('brandBiz'); if (bb) bb.textContent = dataName();
+  const bb = document.getElementById('brandBiz'); if (bb) bb.textContent = customData ? '내 CSV' : '스튜디오 샘플';
   const pt = document.getElementById('dataPillText');
   const pill = document.getElementById('dataPill');
   if (pt) pt.textContent = customData ? '내 CSV 데이터 적용됨' : '데모 데이터 · 샘플';
